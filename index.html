@@ -195,6 +195,53 @@
       cursor: not-allowed;
     }
 
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .refresh-status-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 6px 16px 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 820px) {
+      .refresh-status-bar {
+        padding: 6px 24px 8px;
+      }
+    }
+
+    .status-msg {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .status-msg.ok {
+      color: var(--emerald);
+    }
+
+    .status-msg.warn {
+      color: #b45309;
+    }
+
     /* Main */
     .main-content {
       width: 100%;
@@ -651,16 +698,20 @@
             <span class="dot-live"></span>
             <span id="updatedText">마지막 시세 갱신: 불러오는 중...</span>
           </span>
-          <button type="button" class="btn-refresh" id="btnReload">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="btn-refresh" id="btnReload" title="저장소의 최신 data.json을 즉시 다시 불러옵니다 (실시간 시세 수집은 평일 09:10 · 12:30 · 15:40 KST GitHub Actions 자동 실행 또는 수동 Run workflow)">
+            <svg id="reloadIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
               <path d="M3 3v5h5"></path>
               <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
               <path d="M16 16h5v5"></path>
             </svg>
-            새로고침
+            <span id="reloadBtnText">시세 새로고침</span>
           </button>
         </div>
+      </div>
+      <div class="refresh-status-bar">
+        <span class="status-msg" id="refreshStatusMsg">저장된 최신 <code>data.json</code>을 불러와 표시합니다.</span>
+        <span>자동 시세 수집: 평일 09:10 · 12:30 · 15:40 KST (즉시 수집: GitHub <strong>행동</strong> 탭 → Run workflow)</span>
       </div>
     </header>
 
@@ -1128,9 +1179,30 @@
         }).join('');
       }
 
-      function loadLatestData() {
+      var lastRenderedUpdatedAt = '';
+
+      function nowTimeLabel() {
+        var d = new Date();
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+               ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      function setStatus(msg, cls) {
+        var el = document.getElementById('refreshStatusMsg');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'status-msg' + (cls ? ' ' + cls : '');
+      }
+
+      function loadLatestData(isManual) {
         var btn = document.getElementById('btnReload');
+        var icon = document.getElementById('reloadIcon');
+        var btnText = document.getElementById('reloadBtnText');
         if (btn) btn.disabled = true;
+        if (icon) icon.style.display = 'none';
+        if (btnText) btnText.innerHTML = '<span class="spinner" style="vertical-align:middle; margin-right:5px;"></span>불러오는 중...';
+        setStatus('최신 시세 파일(data.json)을 불러오는 중입니다...', '');
 
         fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
           .then(function (res) {
@@ -1139,23 +1211,39 @@
           })
           .then(function (data) {
             if (!data || !Array.isArray(data.holdings)) throw new Error('Invalid JSON');
+            var prev = lastRenderedUpdatedAt;
+            lastRenderedUpdatedAt = data.updatedAt || '';
             writeCache(data);
             render(data, true);
+            if (isManual && prev && prev === lastRenderedUpdatedAt) {
+              setStatus('현재 저장된 최신 시세입니다 (' + (data.updatedAt || nowTimeLabel()) + ')', 'ok');
+            } else {
+              setStatus('최신 시세를 불러왔습니다 (' + (data.updatedAt || nowTimeLabel()) + ' · 확인 ' + nowTimeLabel().slice(11) + ')', 'ok');
+            }
           })
           .catch(function () {
             var cached = readCache();
-            render(cached || FALLBACK_DATA, false);
+            var fallback = cached || FALLBACK_DATA;
+            lastRenderedUpdatedAt = fallback.updatedAt || '';
+            render(fallback, false);
+            setStatus('data.json을 불러오지 못해 마지막 저장 시세(' + (fallback.updatedAt || '-') + ')를 표시 중입니다.', 'warn');
           })
           .finally(function () {
             if (btn) btn.disabled = false;
+            if (icon) icon.style.display = 'inline-block';
+            if (btnText) btnText.textContent = '시세 새로고침';
           });
       }
 
       function init() {
         var cached = readCache();
-        render(cached || FALLBACK_DATA, false);
-        loadLatestData();
-        document.getElementById('btnReload').addEventListener('click', loadLatestData);
+        var initial = cached || FALLBACK_DATA;
+        lastRenderedUpdatedAt = initial.updatedAt || '';
+        render(initial, false);
+        loadLatestData(false);
+        document.getElementById('btnReload').addEventListener('click', function () {
+          loadLatestData(true);
+        });
       }
 
       if (document.readyState === 'loading') {
