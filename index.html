@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KRX 공격형 테마주 가상 투자 (400만 원)</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --up: #e11d48;
+      --up-bg: #fff1f2;
+      --down: #2563eb;
+      --down-bg: #eff6ff;
+      --emerald: #047857;
+      --emerald-bg: #ecfdf5;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 768px) {
+      html, body {
+        font-size: 16px;
+      }
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 820px) {
+      .header-inner {
+        padding: 14px 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .seed-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .updated-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .updated-badge.fallback {
+      color: var(--text-secondary);
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .updated-badge.fallback .dot-live {
+      background: #94a3b8;
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-refresh:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-refresh:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Main */
+    .main-content {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .main-content {
+        padding: 16px 24px 44px;
+        gap: 18px;
+      }
+    }
+
+    /* 1-Line Compact Summary Strip */
+    .summary-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: hidden;
+    }
+
+    @media (min-width: 820px) {
+      .summary-strip {
+        grid-template-columns: 1.35fr 1.35fr 1fr 0.9fr;
+      }
+    }
+
+    .kpi-item {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    @media (min-width: 820px) {
+      .kpi-item {
+        padding: 13px 20px;
+        border-bottom: none;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .kpi-item:last-child {
+        border-right: none;
+      }
+    }
+
+    .kpi-item.hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .kpi-value-group {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .kpi-value {
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 1120px) {
+      .kpi-value {
+        font-size: 1.28rem;
+      }
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .text-up { color: var(--up) !important; }
+    .text-down { color: var(--down) !important; }
+    .text-muted { color: var(--text-muted) !important; }
+
+    /* Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .panel-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .panel-body {
+      padding: 18px;
+    }
+
+    /* Holdings Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.holdings-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    .holdings-table th {
+      text-align: left;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .holdings-table th.num,
+    .holdings-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .holdings-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 0.96rem;
+    }
+
+    .holdings-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .holdings-table tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .stock-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .stock-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+    }
+
+    .stock-code {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .theme-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pnl-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pnl-amt {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pnl-pct {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pnl-pct.up { background: var(--up-bg); color: var(--up); }
+    .pnl-pct.down { background: var(--down-bg); color: var(--down); }
+    .pnl-pct.flat { background: var(--bg); color: var(--text-muted); }
+
+    /* Mobile Cards */
+    .cards-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .stock-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 12px;
+      background: var(--surface-alt);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .metric-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 780px) {
+      .table-wrap { display: none; }
+      .cards-wrap { display: flex; }
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 960px) {
+      .charts-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 18px;
+      }
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .donut-wrap {
+        flex-direction: row;
+        justify-content: space-around;
+      }
+    }
+
+    .donut-svg-box {
+      width: 196px;
+      height: 196px;
+      flex-shrink: 0;
+    }
+
+    .donut-legend {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .legend-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .legend-pct {
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Strategy Grid */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .strategy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .strategy-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .strategy-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .strategy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thesis-line {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .strategy-targets {
+      display: flex;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .app-footer {
+      width: 100%;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+          </div>
+          <div class="brand-title">
+            KRX 공격형 테마주 가상 투자
+            <span class="seed-badge">400만 원 · 자동 시세 대시보드</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <span class="updated-badge fallback" id="updatedBadge">
+            <span class="dot-live"></span>
+            <span id="updatedText">마지막 시세 갱신: 불러오는 중...</span>
+          </span>
+          <button type="button" class="btn-refresh" id="btnReload">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            새로고침
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- 1. Compact 1-Line Summary Bar -->
+      <section class="summary-strip" aria-label="핵심 요약">
+        <div class="kpi-item hero">
+          <span class="kpi-label">총 평가자산</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpiTotalAsset">4,027,050원</span>
+            <span class="kpi-sub" id="kpiInitial">원금 4,000,000원</span>
+          </div>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">총 평가손익</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value text-up" id="kpiTotalPnl">+27,050원</span>
+            <span class="kpi-sub text-up" id="kpiTotalPnlPct">+0.68%</span>
+          </div>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">보유 현금</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpiCash">1,350원</span>
+          </div>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">투자 비중</span>
+          <div class="kpi-value-group">
+            <span class="kpi-value" id="kpiInvestRatio">99.97%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Holdings Table Immediately Below Summary -->
+      <section class="panel" aria-label="보유 종목 현황">
+        <div class="panel-header">
+          <div class="panel-title">보유 종목 현황</div>
+          <span class="panel-hint" id="sourceHint">2026-12-28 장 마감(15:30 KST) 종가 기준</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="holdings-table">
+            <thead>
+              <tr>
+                <th>종목명</th>
+                <th class="num">평균 매수가</th>
+                <th class="num">현재가</th>
+                <th class="num">평가손익 (원 · %)</th>
+                <th class="num">수량</th>
+                <th class="num">투자 비중</th>
+              </tr>
+            </thead>
+            <tbody id="holdingsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="cards-wrap" id="holdingsCardsBody"></div>
+      </section>
+
+      <!-- 3. SVG Charts -->
+      <section class="charts-grid" aria-label="포트폴리오 시각화">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">종목 · 테마별 비중</div>
+            <span class="panel-hint">평가금액 기준</span>
+          </div>
+          <div class="panel-body">
+            <div class="donut-wrap">
+              <div class="donut-svg-box" id="donutChart"></div>
+              <div class="donut-legend" id="donutLegend"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">종목별 수익률</div>
+            <span class="panel-hint"><span class="text-up">빨강</span> 수익 · <span class="text-down">파랑</span> 손실</span>
+          </div>
+          <div class="panel-body" id="barChart"></div>
+        </div>
+      </section>
+
+      <!-- 4. Thesis & Target Memos -->
+      <section class="panel" aria-label="종목별 선정 이유">
+        <div class="panel-header">
+          <div class="panel-title">종목별 선정 이유 · 목표가 메모</div>
+          <span class="panel-hint">GitHub Actions 평일 09:10 · 12:30 · 15:40 KST 자동 갱신</span>
+        </div>
+        <div class="panel-body">
+          <div class="strategy-grid" id="strategyCards"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      본 대시보드는 투자 권유가 아닌 학습·재미 목적의 가상(모의) 투자 시뮬레이션입니다. 보유 수량·평단가는 저장소의 <code>data.json</code>에서 관리됩니다.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CACHE_KEY = 'krx_portfolio_pages_cache_v1';
+
+      var FALLBACK_DATA = {
+        title: 'KRX 공격형 테마주 가상 투자 (400만 원)',
+        initialCapital: 4000000,
+        cash: 1350,
+        realizedPnl: 0,
+        updatedAt: '2026-12-28 15:30 KST',
+        source: '내장 기준 데이터 (2026-12-28 종가)',
+        holdings: [
+          {
+            code: '034020',
+            yahooSymbol: '034020.KS',
+            name: '두산에너빌리티',
+            market: 'KOSPI',
+            theme: '원전/전력인프라',
+            themeColor: '#2563eb',
+            themeBg: '#eff6ff',
+            themeText: '#1d4ed8',
+            qty: 16,
+            avgPrice: 53600,
+            currentPrice: 53300,
+            priceAsOf: '2026-12-28 15:30 KST',
+            targetPrice: 72000,
+            stopPrice: 47000,
+            thesis: 'EU 집행위 체코 두코바니 신규 원전 2기 국가보조금 최종 승인(12/22)으로 본계약 모멘텀 가시화'
+          },
+          {
+            code: '067310',
+            yahooSymbol: '067310.KQ',
+            name: '하나마이크론',
+            market: 'KOSDAQ',
+            theme: 'AI 반도체 후공정',
+            themeColor: '#7c3aed',
+            themeBg: '#f5f3ff',
+            themeText: '#6d28d9',
+            qty: 35,
+            avgPrice: 22350,
+            currentPrice: 22300,
+            priceAsOf: '2026-12-28 15:30 KST',
+            targetPrice: 32000,
+            stopPrice: 19800,
+            thesis: 'AI 서버용 SOCAMM·HBM 후공정 수혜 기대 및 저PER(7.96배)·52주 저점 부근 반등 탄력'
+          },
+          {
+            code: '298380',
+            yahooSymbol: '298380.KQ',
+            name: '에이비엘바이오',
+            market: 'KOSDAQ',
+            theme: '바이오/신약 플랫폼',
+            themeColor: '#e11d48',
+            themeBg: '#fff1f2',
+            themeText: '#be123c',
+            qty: 16,
+            avgPrice: 51800,
+            currentPrice: 51100,
+            priceAsOf: '2026-12-28 15:30 KST',
+            targetPrice: 75000,
+            stopPrice: 43000,
+            thesis: '연초 JPM 헬스케어 컨퍼런스 및 이중항체 플랫폼 그랩바디 글로벌 파트너십 기대감'
+          },
+          {
+            code: '229640',
+            yahooSymbol: '229640.KS',
+            name: 'LS에코에너지',
+            market: 'KOSPI',
+            theme: '희토류/미·중 규제 헤지',
+            themeColor: '#059669',
+            themeBg: '#ecfdf5',
+            themeText: '#047857',
+            qty: 15,
+            avgPrice: 51600,
+            currentPrice: 54800,
+            priceAsOf: '2026-12-28 15:30 KST',
+            targetPrice: 68000,
+            stopPrice: 44000,
+            thesis: '미국 수출통제 현대화법 추진·중국 희토류 보복 경고로 미·중 갈등 재부각'
+          },
+          {
+            code: '218410',
+            yahooSymbol: '218410.KQ',
+            name: 'RFHIC',
+            market: 'KOSDAQ',
+            theme: '우주항공/방산·AI RF',
+            themeColor: '#d97706',
+            themeBg: '#fffbeb',
+            themeText: '#b45309',
+            qty: 8,
+            avgPrice: 94500,
+            currentPrice: 94100,
+            priceAsOf: '2026-12-28 15:30 KST',
+            targetPrice: 120000,
+            stopPrice: 80000,
+            thesis: '방산 레이더·통신 사이클 회복과 RF 에너지 수주 기대감으로 12월 강세 모멘텀'
+          }
+        ]
+      };
+
+      function fmtNum(n) {
+        return Math.round(Number(n) || 0).toLocaleString('ko-KR');
+      }
+
+      function fmtWon(n) {
+        return fmtNum(n) + '원';
+      }
+
+      function fmtSignedWon(n) {
+        var v = Math.round(Number(n) || 0);
+        return (v > 0 ? '+' : '') + v.toLocaleString('ko-KR') + '원';
+      }
+
+      function fmtSignedPct(n) {
+        var v = Number(n) || 0;
+        if (!isFinite(v)) return '0.00%';
+        return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+      }
+
+      function pnlClass(n) {
+        if (n > 0.0001) return 'up';
+        if (n < -0.0001) return 'down';
+        return 'flat';
+      }
+
+      function pnlTextClass(n) {
+        if (n > 0.0001) return 'text-up';
+        if (n < -0.0001) return 'text-down';
+        return 'text-muted';
+      }
+
+      function escHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function readCache() {
+        try {
+          var raw = window.localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          var obj = JSON.parse(raw);
+          return obj && Array.isArray(obj.holdings) ? obj : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function writeCache(data) {
+        try {
+          window.localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function compute(data) {
+        var initialCapital = Number(data.initialCapital) || 4000000;
+        var cash = Number(data.cash) || 0;
+        var stockValue = 0;
+        var stockCost = 0;
+
+        var rows = (data.holdings || []).map(function (h) {
+          var qty = Number(h.qty) || 0;
+          var avgPrice = Number(h.avgPrice) || 0;
+          var currentPrice = Number(h.currentPrice) || avgPrice;
+          var evalAmt = qty * currentPrice;
+          var costAmt = qty * avgPrice;
+          var pnl = evalAmt - costAmt;
+          var pnlPct = costAmt > 0 ? (pnl / costAmt) * 100 : 0;
+          stockValue += evalAmt;
+          stockCost += costAmt;
+          return Object.assign({}, h, {
+            qty: qty,
+            avgPrice: avgPrice,
+            currentPrice: currentPrice,
+            evalAmt: evalAmt,
+            costAmt: costAmt,
+            pnl: pnl,
+            pnlPct: pnlPct
+          });
+        });
+
+        var totalAsset = stockValue + cash;
+        var totalPnl = totalAsset - initialCapital;
+        var totalPnlPct = initialCapital > 0 ? (totalPnl / initialCapital) * 100 : 0;
+        var investRatio = totalAsset > 0 ? (stockValue / totalAsset) * 100 : 0;
+
+        return {
+          rows: rows,
+          initialCapital: initialCapital,
+          cash: cash,
+          stockValue: stockValue,
+          stockCost: stockCost,
+          totalAsset: totalAsset,
+          totalPnl: totalPnl,
+          totalPnlPct: totalPnlPct,
+          investRatio: investRatio
+        };
+      }
+
+      function render(data, isLive) {
+        var m = compute(data);
+
+        // Header badge
+        var badge = document.getElementById('updatedBadge');
+        var updatedText = document.getElementById('updatedText');
+        badge.className = 'updated-badge' + (isLive ? '' : ' fallback');
+        updatedText.textContent = '마지막 시세 갱신: ' + (data.updatedAt || '-');
+        document.getElementById('sourceHint').textContent = data.source || '';
+
+        // 1-line summary
+        document.getElementById('kpiTotalAsset').textContent = fmtWon(m.totalAsset);
+        document.getElementById('kpiInitial').textContent = '원금 ' + fmtWon(m.initialCapital);
+
+        var pnlEl = document.getElementById('kpiTotalPnl');
+        pnlEl.textContent = fmtSignedWon(m.totalPnl);
+        pnlEl.className = 'kpi-value ' + pnlTextClass(m.totalPnl);
+
+        var pnlPctEl = document.getElementById('kpiTotalPnlPct');
+        pnlPctEl.textContent = fmtSignedPct(m.totalPnlPct);
+        pnlPctEl.className = 'kpi-sub ' + pnlTextClass(m.totalPnlPct);
+
+        document.getElementById('kpiCash').textContent = fmtWon(m.cash);
+        document.getElementById('kpiInvestRatio').textContent = m.investRatio.toFixed(2) + '%';
+
+        // Desktop table
+        document.getElementById('holdingsTableBody').innerHTML = m.rows.map(function (h) {
+          var weight = m.totalAsset > 0 ? (h.evalAmt / m.totalAsset) * 100 : 0;
+          return '<tr>' +
+            '<td>' +
+              '<div class="stock-head">' +
+                '<span class="stock-title">' + escHtml(h.name) + '</span>' +
+                '<span class="stock-code">' + escHtml(h.code) + '</span>' +
+                '<span class="theme-badge" style="background:' + (h.themeBg || '#eff6ff') + '; color:' + (h.themeText || '#1d4ed8') + ';">' + escHtml(h.theme) + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="num">' + fmtWon(h.avgPrice) + '</td>' +
+            '<td class="num"><strong>' + fmtWon(h.currentPrice) + '</strong></td>' +
+            '<td class="num">' +
+              '<div class="pnl-inline">' +
+                '<span class="pnl-amt ' + pnlTextClass(h.pnl) + '">' + fmtSignedWon(h.pnl) + '</span>' +
+                '<span class="pnl-pct ' + pnlClass(h.pnl) + '">' + fmtSignedPct(h.pnlPct) + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td class="num"><strong>' + fmtNum(h.qty) + '주</strong></td>' +
+            '<td class="num">' + weight.toFixed(2) + '%</td>' +
+          '</tr>';
+        }).join('');
+
+        // Mobile cards
+        document.getElementById('holdingsCardsBody').innerHTML = m.rows.map(function (h) {
+          var weight = m.totalAsset > 0 ? (h.evalAmt / m.totalAsset) * 100 : 0;
+          return '<div class="stock-card">' +
+            '<div class="card-top">' +
+              '<div>' +
+                '<div class="stock-head">' +
+                  '<span class="stock-title">' + escHtml(h.name) + '</span>' +
+                  '<span class="stock-code">' + escHtml(h.code) + '</span>' +
+                '</div>' +
+                '<div style="margin-top:4px;"><span class="theme-badge" style="background:' + (h.themeBg || '#eff6ff') + '; color:' + (h.themeText || '#1d4ed8') + ';">' + escHtml(h.theme) + '</span></div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<div class="pnl-amt ' + pnlTextClass(h.pnl) + '">' + fmtSignedWon(h.pnl) + '</div>' +
+                '<span class="pnl-pct ' + pnlClass(h.pnl) + '">' + fmtSignedPct(h.pnlPct) + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card-metrics">' +
+              '<div class="metric-item"><span class="metric-label">평균 매수가</span><span class="metric-val">' + fmtWon(h.avgPrice) + '</span></div>' +
+              '<div class="metric-item"><span class="metric-label">현재가</span><span class="metric-val">' + fmtWon(h.currentPrice) + '</span></div>' +
+              '<div class="metric-item"><span class="metric-label">보유 수량</span><span class="metric-val">' + fmtNum(h.qty) + '주</span></div>' +
+              '<div class="metric-item"><span class="metric-label">투자 비중</span><span class="metric-val">' + weight.toFixed(2) + '%</span></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        // Donut chart
+        var items = m.rows.map(function (h) {
+          return { label: h.name, value: h.evalAmt, color: h.themeColor || '#2563eb' };
+        });
+        if (m.cash > 0) items.push({ label: '보유 현금', value: m.cash, color: '#94a3b8' });
+
+        var r = 68;
+        var circ = 2 * Math.PI * r;
+        var offset = 0;
+        var circles = items.map(function (it) {
+          var frac = m.totalAsset > 0 ? it.value / m.totalAsset : 0;
+          var dash = frac * circ;
+          var c = '<circle cx="98" cy="98" r="' + r + '" fill="none" stroke="' + it.color +
+                  '" stroke-width="26" stroke-dasharray="' + dash.toFixed(2) + ' ' + circ.toFixed(2) +
+                  '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 98 98)"></circle>';
+          offset += dash;
+          return c;
+        }).join('');
+
+        document.getElementById('donutChart').innerHTML =
+          '<svg viewBox="0 0 196 196" width="196" height="196" role="img" aria-label="종목별 비중 도넛 차트">' +
+            '<circle cx="98" cy="98" r="' + r + '" fill="none" stroke="#f1f5f9" stroke-width="26"></circle>' +
+            circles +
+            '<text x="98" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">보유 종목</text>' +
+            '<text x="98" y="114" text-anchor="middle" font-size="19" font-weight="800" fill="#0f172a">' + m.rows.length + '종목</text>' +
+          '</svg>';
+
+        document.getElementById('donutLegend').innerHTML = items.map(function (it) {
+          var pct = m.totalAsset > 0 ? (it.value / m.totalAsset) * 100 : 0;
+          return '<div class="legend-row">' +
+            '<div class="legend-left"><span class="legend-dot" style="background:' + it.color + ';"></span><span class="legend-name">' + escHtml(it.label) + '</span></div>' +
+            '<span class="legend-pct">' + pct.toFixed(1) + '%</span>' +
+          '</div>';
+        }).join('');
+
+        // Bar chart
+        var maxAbs = Math.max(5, m.rows.reduce(function (mx, h) { return Math.max(mx, Math.abs(h.pnlPct)); }, 0));
+        var scaleMax = maxAbs * 1.25;
+        var svgW = 480;
+        var rowH = 38;
+        var svgH = Math.max(190, m.rows.length * rowH + 22);
+        var labelW = 104;
+        var chartL = labelW + 10;
+        var chartR = svgW - 64;
+        var chartW = chartR - chartL;
+        var zeroX = chartL + chartW / 2;
+
+        var bars = m.rows.map(function (h, i) {
+          var y = 12 + i * rowH;
+          var barW = (Math.abs(h.pnlPct) / scaleMax) * (chartW / 2);
+          var x = h.pnlPct >= 0 ? zeroX : zeroX - barW;
+          var color = h.pnlPct > 0.0001 ? '#e11d48' : (h.pnlPct < -0.0001 ? '#2563eb' : '#94a3b8');
+          var tColor = h.pnlPct > 0.0001 ? '#be123c' : (h.pnlPct < -0.0001 ? '#1d4ed8' : '#64748b');
+          return '<text x="' + (labelW - 2) + '" y="' + (y + 18) + '" text-anchor="end" font-size="12.5" font-weight="600" fill="#1e293b">' + escHtml(h.name) + '</text>' +
+                 '<rect x="' + chartL + '" y="' + (y + 7) + '" width="' + chartW + '" height="14" rx="4" fill="#f1f5f9"></rect>' +
+                 (Math.abs(h.pnlPct) > 0.0001
+                   ? '<rect x="' + x.toFixed(1) + '" y="' + (y + 7) + '" width="' + Math.max(2, barW).toFixed(1) + '" height="14" rx="3" fill="' + color + '"></rect>'
+                   : '<rect x="' + (zeroX - 1.5).toFixed(1) + '" y="' + (y + 7) + '" width="3" height="14" rx="1.5" fill="#94a3b8"></rect>') +
+                 '<text x="' + (svgW - 4) + '" y="' + (y + 18) + '" text-anchor="end" font-size="12" font-weight="700" fill="' + tColor + '">' + fmtSignedPct(h.pnlPct) + '</text>';
+        }).join('');
+
+        document.getElementById('barChart').innerHTML =
+          '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" style="max-height:260px; display:block;" role="img" aria-label="종목별 수익률 막대 차트">' +
+            '<line x1="' + zeroX + '" y1="6" x2="' + zeroX + '" y2="' + (svgH - 14) + '" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="3 3"></line>' +
+            bars +
+            '<text x="' + zeroX + '" y="' + (svgH - 2) + '" text-anchor="middle" font-size="10.5" fill="#94a3b8">0%</text>' +
+          '</svg>';
+
+        // Strategy cards
+        document.getElementById('strategyCards').innerHTML = m.rows.map(function (h) {
+          var targets = (h.targetPrice || h.stopPrice)
+            ? '<div class="strategy-targets">' +
+                (h.targetPrice ? '<span>목표가 ' + fmtWon(h.targetPrice) + '</span>' : '') +
+                (h.stopPrice ? '<span>손절가 ' + fmtWon(h.stopPrice) + '</span>' : '') +
+              '</div>'
+            : '';
+          return '<div class="strategy-card">' +
+            '<div class="strategy-head">' +
+              '<div class="stock-head"><span class="stock-title">' + escHtml(h.name) + '</span><span class="stock-code">' + escHtml(h.code) + '</span></div>' +
+              '<span class="theme-badge" style="background:' + (h.themeBg || '#eff6ff') + '; color:' + (h.themeText || '#1d4ed8') + ';">' + escHtml(h.theme) + '</span>' +
+            '</div>' +
+            '<div class="thesis-line">' + escHtml(h.thesis || '') + '</div>' +
+            targets +
+          '</div>';
+        }).join('');
+      }
+
+      function loadLatestData() {
+        var btn = document.getElementById('btnReload');
+        if (btn) btn.disabled = true;
+
+        fetch('./data.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.holdings)) throw new Error('Invalid JSON');
+            writeCache(data);
+            render(data, true);
+          })
+          .catch(function () {
+            var cached = readCache();
+            render(cached || FALLBACK_DATA, false);
+          })
+          .finally(function () {
+            if (btn) btn.disabled = false;
+          });
+      }
+
+      function init() {
+        var cached = readCache();
+        render(cached || FALLBACK_DATA, false);
+        loadLatestData();
+        document.getElementById('btnReload').addEventListener('click', loadLatestData);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
