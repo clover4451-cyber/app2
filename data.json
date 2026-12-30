@@ -3,7 +3,7 @@
   "initialCapital": 4000000,
   "cash": 1350,
   "realizedPnl": 0,
-  "updatedAt": "2026-12-30 00:27 KST",
+  "updatedAt": "2026-12-30 15:05 KST",
   "source": "Yahoo Finance 자동 갱신 (5/5종목)",
   "holdings": [
     {
@@ -17,15 +17,15 @@
       "themeText": "#1d4ed8",
       "qty": 16,
       "avgPrice": 53600,
-      "currentPrice": 55900,
-      "priceAsOf": "2026-12-29 15:30 KST",
+      "currentPrice": 55800,
+      "priceAsOf": "2026-12-30 14:45 KST",
       "targetPrice": 72000,
       "stopPrice": 47000,
       "thesis": "EU 집행위 체코 두코바니 신규 원전 2기 국가보조금 최종 승인(12/22)으로 본계약 모멘텀 가시화",
-      "evalAmount": 894400,
+      "evalAmount": 892800,
       "costAmount": 857600,
-      "pnl": 36800,
-      "pnlPct": 4.29
+      "pnl": 35200,
+      "pnlPct": 4.1
     },
     {
       "code": "067310",
@@ -38,15 +38,15 @@
       "themeText": "#6d28d9",
       "qty": 35,
       "avgPrice": 22350,
-      "currentPrice": 22850,
-      "priceAsOf": "2026-12-29 15:30 KST",
+      "currentPrice": 22550,
+      "priceAsOf": "2026-12-30 14:45 KST",
       "targetPrice": 32000,
       "stopPrice": 19800,
       "thesis": "AI 서버용 SOCAMM·HBM 후공정 수혜 기대 및 저PER(7.96배)·52주 저점 부근 반등 탄력",
-      "evalAmount": 799750,
+      "evalAmount": 789250,
       "costAmount": 782250,
-      "pnl": 17500,
-      "pnlPct": 2.24
+      "pnl": 7000,
+      "pnlPct": 0.89
     },
     {
       "code": "298380",
@@ -59,15 +59,15 @@
       "themeText": "#be123c",
       "qty": 16,
       "avgPrice": 51800,
-      "currentPrice": 53000,
-      "priceAsOf": "2026-12-29 15:30 KST",
+      "currentPrice": 54200,
+      "priceAsOf": "2026-12-30 14:45 KST",
       "targetPrice": 75000,
       "stopPrice": 43000,
       "thesis": "연초 JPM 헬스케어 컨퍼런스 및 이중항체 플랫폼 그랩바디 글로벌 파트너십 기대감",
-      "evalAmount": 848000,
+      "evalAmount": 867200,
       "costAmount": 828800,
-      "pnl": 19200,
-      "pnlPct": 2.32
+      "pnl": 38400,
+      "pnlPct": 4.63
     },
     {
       "code": "229640",
@@ -80,15 +80,15 @@
       "themeText": "#047857",
       "qty": 15,
       "avgPrice": 51600,
-      "currentPrice": 57200,
-      "priceAsOf": "2026-12-29 15:30 KST",
+      "currentPrice": 57900,
+      "priceAsOf": "2026-12-30 14:45 KST",
       "targetPrice": 68000,
       "stopPrice": 44000,
       "thesis": "미국 수출통제 현대화법 추진·중국 희토류 보복 경고로 미·중 갈등 재부각",
-      "evalAmount": 858000,
+      "evalAmount": 868500,
       "costAmount": 774000,
-      "pnl": 84000,
-      "pnlPct": 10.85
+      "pnl": 94500,
+      "pnlPct": 12.21
     },
     {
       "code": "218410",
@@ -101,24 +101,24 @@
       "themeText": "#b45309",
       "qty": 8,
       "avgPrice": 94500,
-      "currentPrice": 91600,
-      "priceAsOf": "2026-12-29 15:30 KST",
+      "currentPrice": 91900,
+      "priceAsOf": "2026-12-30 14:45 KST",
       "targetPrice": 120000,
       "stopPrice": 80000,
       "thesis": "방산 레이더·통신 사이클 회복과 RF 에너지 수주 기대감으로 12월 강세 모멘텀",
-      "evalAmount": 732800,
+      "evalAmount": 735200,
       "costAmount": 756000,
-      "pnl": -23200,
-      "pnlPct": -3.07
+      "pnl": -20800,
+      "pnlPct": -2.75
     }
   ],
   "summary": {
-    "stockValue": 4132950,
+    "stockValue": 4152950,
     "stockCost": 3998650,
-    "totalAsset": 4134300,
-    "unrealizedPnl": 134300,
-    "totalPnl": 134300,
-    "totalPnlPct": 3.36,
+    "totalAsset": 4154300,
+    "unrealizedPnl": 154300,
+    "totalPnl": 154300,
+    "totalPnlPct": 3.86,
     "investRatio": 99.97
   }
 }
